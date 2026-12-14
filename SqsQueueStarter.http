@@ -1,0 +1,23 @@
+@SqsQueueStarter_HostAddress = http://localhost:5000
+
+### Health
+GET {{SqsQueueStarter_HostAddress}}/health
+
+### Enqueue
+POST {{SqsQueueStarter_HostAddress}}/api/messages
+Content-Type: application/json
+
+{
+  "body": "hello from the queue starter"
+}
+
+### Long poll for up to 10 messages
+POST {{SqsQueueStarter_HostAddress}}/api/messages/receive?waitSeconds=10
+
+### Delete a received message (replace receiptHandle with the value returned above)
+DELETE {{SqsQueueStarter_HostAddress}}/api/messages
+Content-Type: application/json
+
+{
+  "receiptHandle": "replace-with-receipt-handle"
+}

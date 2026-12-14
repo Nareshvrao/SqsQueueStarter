@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="AWSSDK.SQS" Version="4.1.0" />
+    <PackageReference Include="AWSSDK.SSO" Version="4.0.100.23" />
+    <PackageReference Include="AWSSDK.SSOOIDC" Version="4.0.100.17" />
+  </ItemGroup>
+</Project>
